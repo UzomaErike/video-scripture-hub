@@ -22,8 +22,9 @@ export type Database = {
           id: string
           translation: string
           updated_at: string
-          verses: Json
+          verses: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           book_slug: string
           chapter: number
@@ -31,7 +32,7 @@ export type Database = {
           id?: string
           translation: string
           updated_at?: string
-          verses?: Json
+          verses?: NonNullable<Json>
         }
         Update: {
           book_slug?: string
@@ -40,7 +41,7 @@ export type Database = {
           id?: string
           translation?: string
           updated_at?: string
-          verses?: Json
+          verses?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -51,6 +52,7 @@ export type Database = {
           image_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           book_slug: string
           created_at?: string
@@ -74,12 +76,13 @@ export type Database = {
           created_at: string
           id: string
           intro: string | null
-          key_verses: Json
-          sections: Json
+          key_verses: NonNullable<Json>
+          sections: NonNullable<Json>
           themes: string[]
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           book_slug: string
           chapter: number
@@ -88,8 +91,8 @@ export type Database = {
           created_at?: string
           id?: string
           intro?: string | null
-          key_verses?: Json
-          sections?: Json
+          key_verses?: NonNullable<Json>
+          sections?: NonNullable<Json>
           themes?: string[]
           title?: string | null
           updated_at?: string
@@ -102,8 +105,8 @@ export type Database = {
           created_at?: string
           id?: string
           intro?: string | null
-          key_verses?: Json
-          sections?: Json
+          key_verses?: NonNullable<Json>
+          sections?: NonNullable<Json>
           themes?: string[]
           title?: string | null
           updated_at?: string
@@ -119,6 +122,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           embed_html: string
@@ -148,6 +152,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           job_name: string
           last_error?: string | null
@@ -180,6 +185,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           embed_html: string
@@ -217,6 +223,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -242,6 +249,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -264,12 +272,13 @@ export type Database = {
           created_at: string
           id: string
           intro: string | null
-          sections: Json
+          sections: NonNullable<Json>
           themes: string[]
           title: string | null
           updated_at: string
           verse: number
         }
+        ComputedFields: never
         Insert: {
           application?: string | null
           book_slug: string
@@ -277,7 +286,7 @@ export type Database = {
           created_at?: string
           id?: string
           intro?: string | null
-          sections?: Json
+          sections?: NonNullable<Json>
           themes?: string[]
           title?: string | null
           updated_at?: string
@@ -290,7 +299,7 @@ export type Database = {
           created_at?: string
           id?: string
           intro?: string | null
-          sections?: Json
+          sections?: NonNullable<Json>
           themes?: string[]
           title?: string | null
           updated_at?: string
@@ -310,6 +319,7 @@ export type Database = {
           updated_at: string
           youtube_url: string | null
         }
+        ComputedFields: never
         Insert: {
           book_slug: string
           chapter: number
