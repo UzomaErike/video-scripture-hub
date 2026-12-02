@@ -20,8 +20,8 @@ describe("chapter video playlist parsing", () => {
         alertWithButtonRenderer: {
           text: { simpleText: "4 unavailable videos are hidden" },
         },
-      },
-      ],
+      }],
+    };
 
     expect(collectYoutubeData(page).unavailableCount).toBe(4);
   });

@@ -61,7 +61,7 @@ async function fetchPage(url: string, label: string) {
   });
   if (!response.ok) {
     console.warn(`[video-import] ${label} returned HTTP ${response.status}`);
-    throw new Error(`Could not read that ${label}. Check that it is public and try again.`);
+    throw new Error(`Could not read that ${label} (HTTP ${response.status}). Make sure the link is public and try again.`);
   }
   const text = await response.text();
   if (text.length > 12_000_000) throw new Error(`That ${label} is too large to import at once.`);
@@ -318,22 +318,26 @@ async function readYoutubeChannel(url: URL): Promise<ImportedSourceVideo[]> {
 
   const allVideos = new Map<string, ImportedSourceVideo>();
   let unavailableCount = 0;
+  const playlistErrors: string[] = [];
   if (playlistIds.length) {
     const playlistResults = await Promise.all(playlistIds.slice(0, MAX_CHANNEL_PLAYLISTS).map(async (playlistId) => {
       try {
-        return await readYoutubePlaylist(playlistId, settings ?? youtubeApiSettings(playlistsHtml) ?? {
+        const result = await readYoutubePlaylist(playlistId, settings ?? youtubeApiSettings(playlistsHtml) ?? {
           key: "",
           clientVersion: "",
           context: {},
         });
+        return { ...result, errorMessage: undefined };
       } catch (error) {
-        console.warn(`[video-import] Could not read a channel playlist: ${error instanceof Error ? error.message : "unknown error"}`);
-        return { videos: [], unavailableCount: 0 };
+        const message = error instanceof Error ? error.message : "Could not read a channel playlist.";
+        console.warn(`[video-import] Could not read a channel playlist: ${message}`);
+        return { videos: [], unavailableCount: 0, errorMessage: message };
       }
     }));
     for (const result of playlistResults) {
       unavailableCount += result.unavailableCount;
       for (const video of result.videos) allVideos.set(video.id, video);
+      if (result.errorMessage) playlistErrors.push(result.errorMessage);
     }
     if (!allVideos.size && unavailableCount) {
       throw new Error(`YouTube reports ${unavailableCount} unavailable videos in this channel’s playlists. Set those videos to Public, then refresh again.`);
@@ -345,6 +349,7 @@ async function readYoutubeChannel(url: URL): Promise<ImportedSourceVideo[]> {
   if (unavailableCount) {
     throw new Error(`YouTube reports ${unavailableCount} unavailable videos in this channel’s playlists. Set those videos to Public, then refresh again.`);
   }
+  if (playlistErrors.length) throw new Error(playlistErrors[0]);
   return [];
 }
 
